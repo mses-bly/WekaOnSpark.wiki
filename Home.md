@@ -7,6 +7,7 @@ Available jobs so far:
 * Train a classifier.
 * Predict a data set using a previously trained classifier (.model file).
 * Evaluate a classifier to obtain performance statistics (single pass evaluation). 
+* Fold based training of a classifier.
   
   
   
@@ -70,3 +71,19 @@ _Parameters:_
 _Output:_
 
 * .evaluation file i.e: `output_evaluation_20154027124015.evaluation`
+
+##### - Fold based classification.
+Modify `JOB` in `runSparkSubmit.sh` to **KFOLD_CLASSIFY**
+
+Modify `CLASSIFIER` in `runSparkSubmit.sh` to your desired classifier (i.e. `weka.classifiers.trees.RandomForest`)
+
+_Parameters:_
+
+1. Full name of classifier to train.(`${CLASSIFIER}`)
+2. Training data set. (`${INPUT_FILES_PATH}/datapolytest_reduced.csv`)
+3. Number of folds (1 classifier will be trained by fold).
+
+_Output:_
+
+One .model file (classifier) will be produced by fold. Later we can aggregate models.
+* .model file i.e: `output_model_weka.classifiers.trees.RandomForest_20154201034225_fold_2.model`
