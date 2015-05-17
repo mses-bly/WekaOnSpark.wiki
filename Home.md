@@ -7,6 +7,7 @@ Available jobs so far:
 * Train a classifier.
 * Predict a data set using a previously trained classifier (.model file).
 * Evaluate a classifier to obtain performance statistics. 
+* Shuffle data (as part of evaluation job or standalone).
 
 ##### - Header job
 Modify `JOB` in `runSparkSubmit.sh` to **HEADER**
@@ -58,9 +59,22 @@ _Parameters:_
 2. -test-file [_evaluate classifier in this test set. If specified, folds is ignored, we run the classifier in the whole file_] -> `-test-file ${INPUT_FILES_PATH}/datapolytest_reduced.csv`
 3. -folds [_number of folds for cross validation. Ignored if -test-file is present_] -> `-folds 10`
 4. -classifier-name [_full name of classifier_] -> `-classifier-name weka.classifiers.trees.RandomForest`
+5. -shuffle [__true__] -> If set (optional), random shuffle will be performed on data before training classifiers.
 
 *See `runSparkSubmit.sh` for example on both cases (cross validation & single file pass).
 
 _Output:_
 
 * .evaluation file i.e: `evaluation_weka.classifiers.bayes.NaiveBayes.txt`
+
+##### - Shuffle job
+Modify `JOB` in `runSparkSubmit.sh` to **SHUFFLE**
+		
+_Parameters:_
+
+1. -input-file [_data csv file_] -> `-input-file ${INPUT_FILES_PATH}/datapolytest_reduced.csv`
+2. -output-file-name [_output name for directory containing shuffled data_] -> `-output-file-name ${INPUT_FILES_PATH}/diabetes_shuffled`
+
+_Output:_
+
+* new directory containing shuffled data
